@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using Firebase.Firestore;
@@ -28,13 +29,31 @@ public class LoginManager : MonoBehaviour
     [SerializeField] private TMP_InputField emailInputField;
     [SerializeField] private TMP_Text feedbackText;
     [SerializeField] private TMP_Dropdown turmaDropdown;
+    [SerializeField] private Button loginButton; // arraste o próprio LoginButton aqui no Inspector
+
+    // Cor usada nos dois estados do botão Entrar — só muda a opacidade (Alpha) 
+    private static readonly Color LoginButtonColor = new Color32(0x38, 0x8A, 0xF8, 0xFF); // #388AF8
+    private const float AlphaInativo = 0.3f;  // ~30% opacidade, campos ainda não preenchidos
+    private const float AlphaAtivo = 1f;      // 100% opacidade, pronto pra logar
 
     private List<string> turmas = new List<string>();
 
     private async void Start()
     {
+        // Liga os "ouvintes" que atualizam o botão Entrar sempre que o usuário digita
+        // ou escolhe uma turma
+        if (emailInputField != null)
+            emailInputField.onValueChanged.AddListener(_ => AtualizarEstadoBotaoEntrar());
+
+        if (turmaDropdown != null)
+            turmaDropdown.onValueChanged.AddListener(_ => AtualizarEstadoBotaoEntrar());
+
+        AtualizarEstadoBotaoEntrar(); // estado inicial (claro/inativo)
+
         await WaitForFirebase();
         await CarregarTurmasDoFirestore();
+
+        AtualizarEstadoBotaoEntrar(); // reavalia depois que as turmas carregarem
     }
 
     private async Task WaitForFirebase()
@@ -44,42 +63,63 @@ public class LoginManager : MonoBehaviour
     }
 
     private async Task CarregarTurmasDoFirestore()
-{
-    turmaDropdown.ClearOptions();
-    turmas.Clear();
-
-    try
     {
-        Debug.Log("Tentando carregar turmas...");
-        
-        QuerySnapshot snapshot = await FirebaseManager.Db
-            .Collection("turmas")
-            .GetSnapshotAsync();
+        turmaDropdown.ClearOptions();
+        turmas.Clear();
 
-        Debug.Log("Turmas encontradas: " + snapshot.Count);
-
-        foreach (DocumentSnapshot doc in snapshot.Documents)
+        try
         {
-            Debug.Log("Turma: " + doc.Id);
-            turmas.Add(doc.Id);
+            Debug.Log("Tentando carregar turmas...");
+
+            QuerySnapshot snapshot = await FirebaseManager.Db
+                .Collection("turmas")
+                .GetSnapshotAsync();
+
+            Debug.Log("Turmas encontradas: " + snapshot.Count);
+
+            foreach (DocumentSnapshot doc in snapshot.Documents)
+            {
+                Debug.Log("Turma: " + doc.Id);
+                turmas.Add(doc.Id);
+            }
+
+            if (turmas.Count == 0)
+            {
+                turmaDropdown.AddOptions(new List<string> { "Nenhuma turma cadastrada" });
+                turmaDropdown.interactable = false;
+            }
+            else
+            {
+                turmaDropdown.interactable = true;
+                turmaDropdown.AddOptions(new List<string>(turmas));
+            }
         }
-
-        if (turmas.Count == 0)
+        catch (System.Exception e)
         {
-            turmaDropdown.AddOptions(new List<string> { "Nenhuma turma cadastrada" });
-            turmaDropdown.interactable = false;
-        }
-        else
-        {
-            turmaDropdown.interactable = true;
-            turmaDropdown.AddOptions(new List<string>(turmas));
+            Debug.LogError("Erro ao carregar turmas: " + e.Message);
         }
     }
-    catch (System.Exception e)
+
+    // Verifica se o nome/e-mail foi preenchido E se uma turma de verdade foi selecionada,
+    // e deixa o botão Entrar claro (inativo) ou totalmente azul (ativo) de acordo
+    private void AtualizarEstadoBotaoEntrar()
     {
-        Debug.LogError("Erro ao carregar turmas: " + e.Message);
+        if (loginButton == null) return;
+
+        bool nomePreenchido = emailInputField != null && !string.IsNullOrWhiteSpace(emailInputField.text);
+        bool turmaSelecionada = turmas != null && turmas.Count > 0
+            && turmaDropdown != null && turmaDropdown.value >= 0 && turmaDropdown.value < turmas.Count;
+
+        bool pronto = nomePreenchido && turmaSelecionada;
+
+        Image btnImg = loginButton.GetComponent<Image>();
+        if (btnImg != null)
+        {
+            Color c = LoginButtonColor;
+            c.a = pronto ? AlphaAtivo : AlphaInativo;
+            btnImg.color = c;
+        }
     }
-}
 
     public async void OnLoginButtonClicked()
     {

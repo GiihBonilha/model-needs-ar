@@ -47,6 +47,9 @@ public class ScoreManager : MonoBehaviour
 
         try
         {
+            while (!FirebaseManager.IsReady)
+                await System.Threading.Tasks.Task.Delay(100);
+
             await FirebaseManager.Db
                 .Collection("players")
                 .Document(currentPlayer)

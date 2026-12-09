@@ -33,13 +33,13 @@ public class FeedbackManager : MonoBehaviour
             int score = snapshot.ContainsField("mission1Score") ? snapshot.GetValue<int>("mission1Score") : 0;
             int combo = snapshot.ContainsField("maxCombo") ? snapshot.GetValue<int>("maxCombo") : 0;
 
-            scoreText.text = score + " / 5";
+            scoreText.text = score + " acertos de 5";
             feedbackText.text = GetFeedbackText(score);
 
             if (comboText != null)
             {
                 if (combo >= 2)
-                    comboText.text = "Maior combo: " + "<sprite name=\"fire\">" + combo;
+                    comboText.text = "<sprite name=\"fire\"> " + combo + " acertos seguidos!";
                 else
                     comboText.text = "";
             }

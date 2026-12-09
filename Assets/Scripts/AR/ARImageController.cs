@@ -7,7 +7,8 @@ public class ARImageController : MonoBehaviour
 {
     [SerializeField] private ARTrackedImageManager trackedImageManager;
     [SerializeField] private GameObject arSceneRoot;
-    
+    [SerializeField] private GameObject scanOverlay; // some quando a cena de RA for fixada
+
     private bool scenePlaced = false;
 
     void OnEnable()
@@ -48,6 +49,8 @@ void PlaceScene(ARTrackedImage trackedImage)
     arSceneRoot.transform.position = worldPosition;
     arSceneRoot.transform.rotation = worldRotation;
     arSceneRoot.SetActive(true);
+
+    if (scanOverlay != null) scanOverlay.SetActive(false); // já achou o QR, esconde o aviso
 
     trackedImageManager.enabled = false;
 

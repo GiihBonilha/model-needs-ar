@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using System.Linq;
 
 public class ARSceneController : MonoBehaviour
 {
@@ -8,13 +9,19 @@ public class ARSceneController : MonoBehaviour
     [SerializeField] private QuestionManager questionManager;
     [SerializeField] private GameObject startMissionButton;
     [SerializeField] private ComboManager comboManager;
+    [SerializeField] private GameObject popupConfirmacaoSair;
 
     private List<MissionPhase> missionPhases;
     private int currentPhaseIndex = 0;
+    private bool faseAnteriorTinhaPergunta = false; // usado pra decidir se esconde o Voltar na próxima fase
+
+    private int totalQuestions = 0;
+    private int currentQuestionNumber = 0;
 
     private void Start()
     {
         BuildMission();
+        totalQuestions = missionPhases.Count(p => p.question != null);
     }
 
     public void StartMission()
@@ -22,6 +29,21 @@ public class ARSceneController : MonoBehaviour
         startMissionButton.SetActive(false);
         currentPhaseIndex = 0;
         RunCurrentPhase();
+    }
+
+    public void OnFecharButtonClicked()
+    {
+        if (popupConfirmacaoSair != null) popupConfirmacaoSair.SetActive(true);
+    }
+
+    public void OnConfirmarSairClicked()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("BriefingScene");
+    }
+
+    public void OnCancelarSairClicked()
+    {
+        if (popupConfirmacaoSair != null) popupConfirmacaoSair.SetActive(false);
     }
 
     private void RunCurrentPhase()
@@ -34,24 +56,34 @@ public class ARSceneController : MonoBehaviour
 
         MissionPhase phase = missionPhases[currentPhaseIndex];
 
+        // Esconde o Voltar se for a primeiríssima fase da missão, OU se a fase anterior
+        // tinha pergunta (não faz sentido "voltar" pra dentro de uma pergunta já respondida)
+        bool esconderVoltar = (currentPhaseIndex == 0) || faseAnteriorTinhaPergunta;
+
         if (phase.dialogues != null && phase.dialogues.Count > 0)
         {
             dialogueManager.StartDialogue(phase.dialogues, () =>
             {
                 if (phase.question != null)
-                    questionManager.ShowQuestion(phase.question, OnAnswerSelected);
+                    ShowQuestionPhase(phase);
                 else
                     AdvancePhase();
-            });
+            }, esconderVoltar);
         }
         else if (phase.question != null)
         {
-            questionManager.ShowQuestion(phase.question, OnAnswerSelected);
+            ShowQuestionPhase(phase);
         }
         else
         {
             AdvancePhase();
         }
+    }
+
+    private void ShowQuestionPhase(MissionPhase phase)
+    {
+        currentQuestionNumber++;
+        questionManager.ShowQuestion(phase.question, OnAnswerSelected, currentQuestionNumber, totalQuestions);
     }
 
     private void OnAnswerSelected(AnswerOption answer)
@@ -71,6 +103,9 @@ public class ARSceneController : MonoBehaviour
 
     private void AdvancePhase()
     {
+        // Guarda se a fase que está terminando agora tinha pergunta — a próxima
+        // RunCurrentPhase() usa isso pra decidir se esconde o botão Voltar
+        faseAnteriorTinhaPergunta = (missionPhases[currentPhaseIndex].question != null);
         currentPhaseIndex++;
         RunCurrentPhase();
     }
