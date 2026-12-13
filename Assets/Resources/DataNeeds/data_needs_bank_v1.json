@@ -1,0 +1,139 @@
+{
+  "bankId": "data_needs_bank",
+  "version": "1",
+  "questions": [
+    {
+      "question_id": "Q-PROV-01",
+      "data_need": "Proveniência e origem",
+      "scenario": "A equipe pretende reunir, em uma mesma base, receitas vindas de parceiros, bases públicas e cadastros internos.",
+      "statement": "Antes de tratar esses registros de forma equivalente, qual verificação é mais relevante?",
+      "options": [
+        { "option_id": "Q-PROV-01-1", "text": "Verificar como cada fonte produz os dados e quais evidências existem sobre sua confiabilidade." },
+        { "option_id": "Q-PROV-01-2", "text": "Verificar se todas as fontes utilizam os mesmos campos e formatos antes da integração." },
+        { "option_id": "Q-PROV-01-3", "text": "Verificar se cada fonte possui volume suficiente de receitas para contribuir com a base." },
+        { "option_id": "Q-PROV-01-4", "text": "Verificar com que frequência cada fonte envia novos registros para manter a base atualizada." }
+      ],
+      "correct_option_id": "Q-PROV-01-1",
+      "hint": "Na reunião, os dados chegaram por caminhos diferentes. Relembre qual informação permite decidir se essas origens merecem o mesmo nível de confiança.",
+      "guided_question": "Duas fontes podem usar o mesmo formato e ainda exigir níveis diferentes de confiança. Que característica da origem ajuda a decidir isso?",
+      "explanation": "Proveniência envolve identificar de onde os dados vieram, como foram obtidos e quais evidências sustentam a confiabilidade de cada origem.",
+      "confirmation": "Correto. A procedência e as evidências de confiabilidade permitem avaliar se fontes diferentes podem ser tratadas de forma equivalente.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-QUAL-01",
+      "data_need": "Qualidade dos dados",
+      "scenario": "Ao revisar a base, a equipe encontra nomes de ingredientes registrados de formas diferentes e informações que passaram por processos de revisão distintos.",
+      "statement": "Qual análise é mais adequada nesse caso?",
+      "options": [
+        { "option_id": "Q-QUAL-01-1", "text": "Verificar se os registros seguem critérios de consistência, padronização e revisão antes do uso." },
+        { "option_id": "Q-QUAL-01-2", "text": "Verificar se os registros possuem todos os campos necessários antes de entrarem na base." },
+        { "option_id": "Q-QUAL-01-3", "text": "Verificar se as classificações alimentares possuem origem conhecida e processo de validação." },
+        { "option_id": "Q-QUAL-01-4", "text": "Verificar se os registros representam igualmente os diferentes perfis de usuários da solução." }
+      ],
+      "correct_option_id": "Q-QUAL-01-1",
+      "hint": "O problema envolve diferenças entre registros que deveriam representar informações semelhantes. Pense nas propriedades que tornam os dados consistentes.",
+      "guided_question": "Se dois registros descrevem o mesmo ingrediente de maneiras diferentes, que aspecto precisa ser avaliado antes de utilizá-los em conjunto?",
+      "explanation": "Qualidade dos dados envolve correção, consistência, padronização e confiabilidade. Completude, rotulagem e representatividade tratam de dimensões diferentes.",
+      "confirmation": "Correto. A situação exige verificar consistência, padronização e critérios de revisão antes do uso conjunto dos registros.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-AUS-01",
+      "data_need": "Dados ausentes",
+      "scenario": "Uma receita possui nome e categoria, mas não informa o tempo de preparo e apresenta uma lista de ingredientes incompleta.",
+      "statement": "Qual decisão melhor trata essa situação?",
+      "options": [
+        { "option_id": "Q-AUS-01-1", "text": "Identificar quais informações faltam e avaliar se a ausência compromete a utilização do registro." },
+        { "option_id": "Q-AUS-01-2", "text": "Identificar quais informações faltam e completar os campos usando dados de receitas semelhantes." },
+        { "option_id": "Q-AUS-01-3", "text": "Identificar quais informações faltam e manter o registro se os ingredientes principais estiverem presentes." },
+        { "option_id": "Q-AUS-01-4", "text": "Identificar quais informações faltam e excluir o registro sempre que algum campo não estiver preenchido." }
+      ],
+      "correct_option_id": "Q-AUS-01-1",
+      "hint": "Nem toda ausência tem o mesmo impacto. Pense no que precisa ser conhecido antes de decidir se um registro incompleto ainda pode ser utilizado.",
+      "guided_question": "Saber apenas que um campo está vazio é suficiente, ou também é necessário compreender a importância desse dado para o uso pretendido?",
+      "explanation": "Dados ausentes devem ser identificados e avaliados conforme seu impacto. Preencher, manter ou excluir sem analisar a relevância da ausência pode criar novos problemas.",
+      "confirmation": "Correto. Primeiro é necessário avaliar como cada ausência afeta o uso do registro; a decisão não deve ser automática.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-ROT-01",
+      "data_need": "Rotulagem",
+      "scenario": "Uma receita está marcada como sem lactose, mas os rótulos da base foram criados por processos diferentes.",
+      "statement": "Qual verificação é mais importante antes de confiar nessa classificação?",
+      "options": [
+        { "option_id": "Q-ROT-01-1", "text": "Verificar como o rótulo foi atribuído, por quem e se houve revisão ou validação." },
+        { "option_id": "Q-ROT-01-2", "text": "Verificar se o rótulo aparece de forma consistente em receitas provenientes de fontes diferentes." },
+        { "option_id": "Q-ROT-01-3", "text": "Verificar se o rótulo está associado a receitas com ingredientes completos e padronizados." },
+        { "option_id": "Q-ROT-01-4", "text": "Verificar se o rótulo foi mantido após atualizações e correções realizadas nos registros." }
+      ],
+      "correct_option_id": "Q-ROT-01-1",
+      "hint": "O mesmo rótulo pode ter sido criado por processos diferentes. Pense no que permite avaliar a confiabilidade da classificação.",
+      "guided_question": "Se dois registros possuem o mesmo rótulo, mas ele foi atribuído por pessoas ou processos diferentes, que informação ajudaria a confiar nele?",
+      "explanation": "Rotulagem envolve compreender como o rótulo foi produzido, quem ou o que o atribuiu e se houve revisão ou validação.",
+      "confirmation": "Correto. A confiança no rótulo depende de sua origem, dos critérios utilizados e da existência de revisão ou validação.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-REP-01",
+      "data_need": "Representatividade",
+      "scenario": "O histórico disponível possui muitas interações, porém alguns perfis de usuários aparecem com muito mais frequência do que outros.",
+      "statement": "Qual análise é mais relevante?",
+      "options": [
+        { "option_id": "Q-REP-01-1", "text": "Verificar se os diferentes perfis de usuários estão adequadamente cobertos no histórico disponível." },
+        { "option_id": "Q-REP-01-2", "text": "Verificar se o histórico possui quantidade suficiente de interações em cada período analisado." },
+        { "option_id": "Q-REP-01-3", "text": "Verificar se os registros de cada perfil apresentam o mesmo nível de completude e qualidade." },
+        { "option_id": "Q-REP-01-4", "text": "Verificar se os perfis com mais interações também utilizam o sistema há mais tempo." }
+      ],
+      "correct_option_id": "Q-REP-01-1",
+      "hint": "A quantidade total é alta, mas a participação dos grupos não é igual. Pense na cobertura dos perfis que utilizarão a solução.",
+      "guided_question": "Uma base pode ter muitos registros e ainda deixar determinados grupos pouco representados? O que deve ser comparado entre os perfis?",
+      "explanation": "Representatividade avalia se os grupos relevantes estão adequadamente cobertos pelos dados. Volume total não substitui a análise da distribuição.",
+      "confirmation": "Correto. O ponto central é verificar se todos os perfis relevantes estão adequadamente cobertos no histórico.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-VIE-01",
+      "data_need": "Possíveis vieses",
+      "scenario": "Alguns perfis concentram grande parte do histórico, enquanto outros possuem poucos registros.",
+      "statement": "Qual risco relacionado aos dados deve ser considerado?",
+      "options": [
+        { "option_id": "Q-VIE-01-1", "text": "A distribuição pode favorecer padrões dos grupos mais frequentes e representar pior outros perfis." },
+        { "option_id": "Q-VIE-01-2", "text": "A distribuição pode ser compensada apenas aumentando o volume total de registros disponíveis." },
+        { "option_id": "Q-VIE-01-3", "text": "A distribuição pode afetar somente os grupos com poucas interações, sem impacto nos demais perfis." },
+        { "option_id": "Q-VIE-01-4", "text": "A distribuição deixa de ser relevante quando os registros possuem boa qualidade e consistência." }
+      ],
+      "correct_option_id": "Q-VIE-01-1",
+      "hint": "Pense no que ocorre quando o conhecimento sobre os usuários é construído principalmente a partir dos grupos mais frequentes.",
+      "guided_question": "Se os padrões observados vêm principalmente de alguns grupos, é seguro assumir que representam igualmente os grupos pouco presentes?",
+      "explanation": "Possíveis vieses surgem quando a composição dos dados favorece determinados grupos ou padrões. Volume e qualidade não corrigem automaticamente o desequilíbrio.",
+      "confirmation": "Correto. Uma distribuição desequilibrada pode favorecer os grupos mais frequentes e prejudicar a representação dos demais.",
+      "version": "1",
+      "active": true
+    },
+    {
+      "question_id": "Q-ATU-01",
+      "data_need": "Atualização e evolução",
+      "scenario": "Custos, classificações e informações do contexto de Marina podem mudar ao longo do tempo.",
+      "statement": "Qual cuidado é mais adequado para lidar com essa característica?",
+      "options": [
+        { "option_id": "Q-ATU-01-1", "text": "Identificar quais informações mudam ao longo do tempo e definir como sua validade será verificada." },
+        { "option_id": "Q-ATU-01-2", "text": "Identificar quais informações mudam ao longo do tempo e manter somente a versão mais recente disponível." },
+        { "option_id": "Q-ATU-01-3", "text": "Identificar quais informações mudam ao longo do tempo e atualizá-las apenas quando houver erro reportado." },
+        { "option_id": "Q-ATU-01-4", "text": "Identificar quais informações mudam ao longo do tempo e aplicar a mesma frequência de atualização a todas." }
+      ],
+      "correct_option_id": "Q-ATU-01-1",
+      "hint": "Nem todas as informações mudam no mesmo ritmo. Pense em como saber se um dado ainda representa a situação atual antes de utilizá-lo.",
+      "guided_question": "Se dois tipos de informação envelhecem em velocidades diferentes, o que deveria orientar a verificação de sua validade?",
+      "explanation": "Atualização e evolução envolvem identificar quais dados mudam, quando deixam de representar a situação atual e como sua validade será verificada.",
+      "confirmation": "Correto. A estratégia de atualização deve considerar a natureza e a validade de cada tipo de informação.",
+      "version": "1",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "moduleId": "data_needs",
+  "contentVersion": "1",
+  "title": "Data Needs",
+  "speakers": [
+    { "id": "cliente", "displayName": "Cliente" },
+    { "id": "marina", "displayName": "Marina" },
+    { "id": "mascote", "displayName": "Mascote" },
+    { "id": "participante", "displayName": "Você perguntou" }
+  ],
+  "details": {
+    "missionLabel": "Missão 2",
+    "title": "Data Needs",
+    "cardDescription": "Participe de uma reunião e descubra o que o sistema precisa saber sobre os dados.",
+    "scenarioTitle": "Descrição do cenário",
+    "scenario": "Uma plataforma de receitas quer apoiar pessoas com restrições alimentares. Você vai atuar como Engenheiro de Requisitos numa reunião com o Cliente e com Marina para entender os dados que o sistema usa.",
+    "chips": [ "Reunião em RA", "Quiz com 7 questões", "Até 1000 pontos" ],
+    "startButton": "Iniciar missão"
+  },
+  "introSteps": [
+    {
+      "id": "convocacao",
+      "layout": "lines",
+      "tag": "Mascote",
+      "title": "Convocação para a missão",
+      "lines": [
+        { "speaker": "mascote", "text": "Você foi convocado para participar de uma reunião importante. Uma plataforma de receitas deseja evoluir sua solução para apoiar pessoas com restrições alimentares." },
+        { "speaker": "mascote", "text": "Antes de desenvolver essa funcionalidade, a equipe precisa compreender melhor os dados utilizados pelo sistema." },
+        { "speaker": "mascote", "style": "highlight", "text": "<b>Sua missão:</b> atuar como Engenheiro de Requisitos. Durante a reunião, você deverá ouvir os stakeholders e escolher as perguntas capazes de produzir as informações mais úteis." }
+      ],
+      "cards": [],
+      "note": "",
+      "buttonLabel": "Continuar"
+    },
+    {
+      "id": "participantes",
+      "layout": "participants",
+      "tag": "Participantes",
+      "title": "Quem está na reunião",
+      "lines": [],
+      "cards": [
+        { "id": "cliente", "title": "Cliente", "subtitle": "Representa a empresa da plataforma", "body": "“Eu represento a empresa responsável pela plataforma. Conheço a operação, a base de receitas e a forma como essas informações são utilizadas no negócio.”", "points": 0 },
+        { "id": "marina", "title": "Marina", "subtitle": "Usuária com intolerância à lactose", "body": "“Eu sou Marina e tenho intolerância à lactose. Uso esse tipo de plataforma para encontrar receitas adequadas e preciso confiar nas informações apresentadas.”", "points": 0 }
+      ],
+      "note": "<b>Você</b> conduzirá a reunião. Observe o contexto, escolha uma pergunta por momento e preste atenção às respostas obtidas.",
+      "buttonLabel": "Continuar"
+    },
+    {
+      "id": "niveis",
+      "layout": "levels",
+      "tag": "Regras",
+      "title": "Níveis de elicitação",
+      "lines": [],
+      "cards": [
+        { "id": "complete", "title": "Completa", "subtitle": "50 pontos", "body": "Investiga os principais aspectos da situação e permite uma resposta detalhada, reduzindo lacunas.", "points": 50 },
+        { "id": "partial", "title": "Parcialmente completa", "subtitle": "30 pontos", "body": "Obtém uma informação relevante, mas deixa aspectos importantes sem esclarecimento.", "points": 30 },
+        { "id": "weak", "title": "Fraca", "subtitle": "10 pontos", "body": "É genérica ou limitada e costuma produzir uma confirmação superficial.", "points": 10 }
+      ],
+      "note": "<b>Exemplo:</b> “Como o processo funciona, quem participa e quais dificuldades ocorrem?” é mais completa do que “Como o processo funciona?”. “Existe um processo?” é fraca porque tende a produzir apenas uma confirmação.",
+      "buttonLabel": "Continuar"
+    },
+    {
+      "id": "dinamica",
+      "layout": "rules",
+      "tag": "Regras",
+      "title": "Como a reunião funciona",
+      "lines": [
+        { "speaker": "mascote", "icon": "chat", "text": "A reunião possui <b>sete momentos</b> de conversa." },
+        { "speaker": "mascote", "icon": "list", "text": "Em cada um, você escolherá <b>uma entre três perguntas</b>." },
+        { "speaker": "mascote", "icon": "lock", "text": "Depois de confirmar, <b>não poderá alterar</b> a escolha." },
+        { "speaker": "mascote", "icon": "eye", "text": "A resposta do stakeholder será apresentada, mas a classificação e os pontos aparecerão <b>somente no final</b> da reunião." }
+      ],
+      "cards": [],
+      "note": "Ao concluir os sete momentos, você poderá comparar suas perguntas com as elicitações completas e entender quais informações foram descobertas ou permaneceram em aberto.",
+      "buttonLabel": "Ir para a reunião"
+    }
+  ],
+  "meetingOpening": [
+    { "speaker": "cliente", "text": "Obrigado por participar. Nossa plataforma cresceu bastante, e agora queremos torná-la mais útil para pessoas com restrições alimentares. Para isso, precisamos entender melhor os dados que já temos e aquilo que ainda falta descobrir." },
+    { "speaker": "marina", "text": "Vou contribuir com a perspectiva de quem depende dessas informações para decidir se uma receita é adequada ou não." },
+    { "speaker": "mascote", "text": "A reunião vai começar. Analise cada situação e escolha a pergunta que poderá produzir a informação mais útil." }
+  ],
+  "moments": [
+    {
+      "momentId": "DN-M1",
+      "dataNeed": "Proveniência e origem",
+      "contextSummary": "A plataforma usa informações de parceiros, bases públicas, cadastros manuais e interações dos usuários.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Para começar, vale explicar que a nossa base não nasceu de uma única fonte. Ela foi crescendo ao longo dos anos, conforme a plataforma incorporava novos parceiros e funcionalidades." },
+        { "speaker": "marina", "text": "E parte das informações também vem de nós, usuários, quando preenchemos o perfil ou usamos a plataforma." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M1-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "De onde vêm as informações usadas pela plataforma, como elas são obtidas e o que vocês registram sobre a confiabilidade de cada fonte?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Temos receitas fornecidas por parceiros, dados de bases públicas e cadastros feitos manualmente pela nossa equipe. Quando a origem é conhecida, registramos a fonte e a forma de incorporação." },
+            { "speaker": "marina", "text": "Informações como minha restrição alimentar e meu contexto de uso são declaradas por mim no perfil." },
+            { "speaker": "cliente", "text": "Também geramos dados a partir das interações na plataforma. O problema é que nem todas as fontes possuem o mesmo histórico ou o mesmo nível de confiança." }
+          ],
+          "feedback": "A pergunta investigou as fontes, a forma de obtenção e a confiabilidade. Esses três elementos permitem compreender a procedência dos dados e os riscos associados a cada origem."
+        },
+        {
+          "optionId": "DN-M1-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Vocês conseguem identificar de qual fonte veio cada informação disponível na base?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Em muitos casos, sim. Temos dados de parceiros, bases públicas e cadastros feitos na própria plataforma, e normalmente registramos a fonte principal." }
+          ],
+          "feedback": "A pergunta identificou as fontes, mas não explorou como os dados foram obtidos nem se todas as fontes possuem a mesma confiabilidade."
+        },
+        {
+          "optionId": "DN-M1-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Vocês sabem de onde vêm os dados?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "De modo geral, sim. Parte vem de parceiros e parte é cadastrada ou gerada na própria plataforma." }
+          ],
+          "feedback": "A pergunta produziu apenas uma confirmação geral. Permaneceram em aberto a forma de obtenção, o registro da origem e a confiabilidade das fontes."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M2",
+      "dataNeed": "Qualidade dos dados",
+      "contextSummary": "Na mesma base há nomes diferentes para o mesmo ingrediente e classificações revisadas de maneiras distintas.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Saber de onde os dados vieram ajuda, mas não garante que estejam prontos para uso. Na mesma base encontramos nomes diferentes para o mesmo ingrediente e classificações revisadas de maneiras distintas." },
+        { "speaker": "marina", "text": "Para mim, uma diferença assim pode mudar completamente a decisão de usar ou não uma receita." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M2-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "Que critérios determinam se uma informação pode ser usada ou precisa ser corrigida?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Verificamos consistência, preenchimento de campos essenciais e padronização de ingredientes e classificações. Quando uma divergência compromete o uso, o registro é sinalizado para correção ou revisão antes de ser utilizado." },
+            { "speaker": "marina", "text": "Isso é importante porque uma classificação incorreta pode fazer uma receita parecer adequada quando, na verdade, não é." }
+          ],
+          "feedback": "A pergunta buscou os critérios de qualidade e a decisão tomada quando um dado não atende a esses critérios. Assim, revelou tanto a verificação quanto o tratamento do problema."
+        },
+        {
+          "optionId": "DN-M2-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Quais inconsistências aparecem com maior frequência nos registros da plataforma?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Encontramos nomes de ingredientes escritos de formas diferentes, classificações divergentes e campos que não seguem o mesmo padrão." }
+          ],
+          "feedback": "A pergunta revelou os problemas encontrados, mas não investigou os critérios usados para decidir se o registro pode ser utilizado ou deve ser corrigido."
+        },
+        {
+          "optionId": "DN-M2-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Como a equipe organiza os formatos usados nos diferentes cadastros?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Utilizamos modelos de cadastro e algumas regras de nomenclatura para tentar manter os registros organizados." }
+          ],
+          "feedback": "A pergunta tratou da organização dos formatos, mas não revelou como a qualidade é avaliada nem o que ocorre quando há uma divergência relevante."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M3",
+      "dataNeed": "Dados ausentes",
+      "contextSummary": "Alguns registros chegam incompletos porque foram produzidos por fontes e processos diferentes.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Na revisão, não lidamos apenas com informações divergentes. Alguns registros chegam incompletos porque foram produzidos por fontes e processos diferentes." },
+        { "speaker": "marina", "text": "Quando falta uma informação importante, eu não consigo avaliar se a receita realmente atende à minha necessidade." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M3-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "Quando uma informação falta, como vocês decidem se o registro ainda pode ser usado?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Verificamos quais campos estão ausentes e o impacto no uso. Uma receita sem custo pode continuar disponível, mas a falta de ingrediente ou classificação alimentar pode exigir bloqueio ou revisão." },
+            { "speaker": "marina", "text": "No perfil, a ausência da restrição alimentar também é crítica, porque o sistema deixa de representar minha situação corretamente." }
+          ],
+          "feedback": "A pergunta relacionou a ausência à consequência e à decisão sobre o uso do registro. Isso permitiu diferenciar lacunas toleráveis de informações críticas."
+        },
+        {
+          "optionId": "DN-M3-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Quais informações costumam faltar nos cadastros de receitas e perfis?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Os casos mais comuns envolvem custo, tempo de preparo, ingredientes, classificações alimentares e algumas informações do perfil do usuário." }
+          ],
+          "feedback": "A pergunta identificou quais informações podem faltar, mas não revelou o impacto das lacunas nem como a equipe decide utilizar o registro."
+        },
+        {
+          "optionId": "DN-M3-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Como a equipe identifica campos vazios durante a revisão dos registros?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Parte dos campos vazios é encontrada por validações do cadastro e parte aparece durante a revisão manual." }
+          ],
+          "feedback": "A pergunta revelou como campos vazios são detectados, mas não investigou quais ausências são relevantes nem quais consequências produzem."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M4",
+      "dataNeed": "Rotulagem",
+      "contextSummary": "As classificações alimentares, como “sem lactose”, foram incorporadas à base de formas diferentes.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Quando a informação ausente ou incorreta é uma classificação alimentar, o risco se torna ainda mais sensível. Esses rótulos foram incorporados à base de formas diferentes." },
+        { "speaker": "marina", "text": "Quando leio “sem lactose”, preciso confiar que essa classificação foi atribuída com cuidado, e não apenas adicionada ao cadastro." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M4-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "O que torna uma classificação alimentar confiável para ser apresentada ao usuário?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Precisamos conhecer a origem do rótulo, quem o atribuiu, quais critérios foram usados e se houve revisão. Hoje algumas classificações vêm da fonte original, outras são sugeridas automaticamente e outras são cadastradas por pessoas." },
+            { "speaker": "marina", "text": "Para mim, uma classificação sensível deveria indicar que passou por uma verificação confiável." }
+          ],
+          "feedback": "A pergunta orientou a conversa para os elementos que sustentam a confiança no rótulo: origem, responsável, critérios e validação."
+        },
+        {
+          "optionId": "DN-M4-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Como vocês revisam as classificações alimentares já existentes na base?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Parte das classificações passa por revisão, mas o processo varia conforme a origem e nem todas foram verificadas da mesma maneira." }
+          ],
+          "feedback": "A pergunta revelou o processo de revisão, mas não identificou quem atribui os rótulos nem quais critérios sustentam a classificação."
+        },
+        {
+          "optionId": "DN-M4-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Onde ficam registradas as classificações associadas a cada receita?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "As classificações ficam vinculadas ao cadastro da receita e, em alguns casos, também mantemos uma referência à fonte original." }
+          ],
+          "feedback": "A pergunta localizou o registro do rótulo, mas não investigou sua origem, seus responsáveis, seus critérios ou sua validação."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M5",
+      "dataNeed": "Representatividade",
+      "contextSummary": "A empresa quer usar o histórico da plataforma para compreender o público e melhorar as recomendações.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Além de confiar em cada registro, queremos usar o histórico da plataforma para compreender melhor nosso público e melhorar as recomendações." },
+        { "speaker": "marina", "text": "Pessoas com restrições diferentes podem usar a plataforma de formas muito distintas. Um histórico grande não significa necessariamente que todos estejam bem representados." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M5-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "Como vocês verificam se o histórico representa o público que desejam atender?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Comparamos a distribuição dos perfis presentes no histórico com o público esperado. Hoje temos muitos registros de pessoas sem restrições e com intolerância à lactose, mas poucos dados de usuários com outras restrições." }
+          ],
+          "feedback": "A pergunta relacionou a composição do histórico ao público pretendido, permitindo identificar grupos com representação insuficiente."
+        },
+        {
+          "optionId": "DN-M5-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Quais perfis aparecem com maior e menor frequência no histórico?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Pessoas sem restrições e usuários com intolerância à lactose aparecem com maior frequência, enquanto outros tipos de restrição possuem poucos registros." }
+          ],
+          "feedback": "A pergunta revelou a distribuição dos perfis, mas não avaliou se ela é adequada ao público que a plataforma pretende atender."
+        },
+        {
+          "optionId": "DN-M5-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Como o perfil do usuário é associado às interações registradas?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Quando o usuário está identificado, vinculamos parte das interações às informações disponíveis em seu perfil." }
+          ],
+          "feedback": "A pergunta esclareceu a associação técnica entre perfil e interação, mas não revelou a distribuição nem a suficiência da representação dos grupos."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M6",
+      "dataNeed": "Possíveis vieses",
+      "contextSummary": "A distribuição desigual dos perfis influencia o que se aprende com o histórico e os resultados da plataforma.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Essa distribuição desigual não afeta apenas a descrição do público. Ela também influencia aquilo que conseguimos aprender com o histórico e os resultados produzidos pela plataforma." },
+        { "speaker": "marina", "text": "Minha experiência pode ser útil, mas não deveria ser tratada como se representasse todas as pessoas com restrições alimentares." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M6-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "Como vocês identificam e reduzem efeitos da distribuição dos perfis nas recomendações?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Analisamos resultados por perfil para verificar se grupos mais frequentes recebem recomendações melhores. Quando encontramos diferenças, precisamos revisar os dados, acompanhar os resultados e buscar informações dos grupos menos representados." },
+            { "speaker": "marina", "text": "Isso evita que a experiência de um grupo seja usada como padrão para pessoas que vivem situações diferentes." }
+          ],
+          "feedback": "A pergunta conectou a distribuição dos dados aos efeitos nas recomendações e investigou formas de detectar, acompanhar e reduzir o possível viés."
+        },
+        {
+          "optionId": "DN-M6-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Que resultados podem favorecer os perfis mais frequentes no histórico?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "As análises e recomendações podem funcionar melhor para os perfis mais presentes e refletir menos as necessidades de grupos com poucos registros." }
+          ],
+          "feedback": "A pergunta revelou uma consequência possível, mas não investigou como o viés será identificado, acompanhado ou reduzido."
+        },
+        {
+          "optionId": "DN-M6-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Como os perfis mais frequentes aparecem nos relatórios da plataforma?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Eles aparecem com maior volume de interações e acabam ocupando uma parcela maior dos indicadores agregados." }
+          ],
+          "feedback": "A pergunta tratou da apresentação dos perfis nos relatórios, mas não investigou os efeitos sobre análises ou recomendações nem as ações de mitigação."
+        }
+      ]
+    },
+    {
+      "momentId": "DN-M7",
+      "dataNeed": "Atualização e evolução",
+      "contextSummary": "A base e o contexto dos usuários continuam mudando ao longo do tempo.",
+      "contextLines": [
+        { "speaker": "cliente", "text": "Mesmo que consigamos compreender a base hoje, ela continuará mudando. Novas receitas entram, registros são corrigidos e algumas informações deixam de representar a situação atual." },
+        { "speaker": "marina", "text": "O contexto do usuário também muda. Meu orçamento, meu tempo disponível e até os ingredientes que encontro hoje podem ser diferentes na próxima semana." }
+      ],
+      "options": [
+        {
+          "optionId": "DN-M7-A",
+          "quality": "complete",
+          "points": 50,
+          "question": "Como vocês sabem que uma informação precisa ser atualizada e mantêm seu histórico?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Observamos correções recebidas, datas de revisão e mudanças em informações como custo, disponibilidade e classificação. Quando atualizamos um dado, precisamos registrar o que mudou, quando ocorreu e qual versão deixou de ser válida." },
+            { "speaker": "marina", "text": "No perfil, orçamento, tempo disponível e preferências também precisam refletir meu contexto atual." }
+          ],
+          "feedback": "A pergunta investigou o critério de desatualização e o registro da evolução, permitindo compreender quando atualizar e como preservar o histórico."
+        },
+        {
+          "optionId": "DN-M7-B",
+          "quality": "partial",
+          "points": 30,
+          "question": "Quais informações mudam com mais frequência na base e nos perfis?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "Custo, disponibilidade, ingredientes, classificações e preferências do usuário podem mudar ao longo do tempo." }
+          ],
+          "feedback": "A pergunta revelou quais informações mudam, mas não investigou como a desatualização é identificada nem como as alterações são registradas."
+        },
+        {
+          "optionId": "DN-M7-C",
+          "quality": "weak",
+          "points": 10,
+          "question": "Como uma alteração é inserida quando alguém identifica um dado antigo?",
+          "responseLines": [
+            { "speaker": "cliente", "text": "A equipe acessa o cadastro correspondente e substitui ou corrige a informação quando recebe a atualização." }
+          ],
+          "feedback": "A pergunta revelou o procedimento de alteração, mas não investigou critérios de desatualização, periodicidade ou preservação do histórico."
+        }
+      ]
+    }
+  ],
+  "meetingClosing": [
+    { "speaker": "cliente", "text": "Essas perguntas ajudaram a organizar vários pontos que precisamos considerar antes de evoluir a plataforma." },
+    { "speaker": "marina", "text": "Também ficou mais claro quais informações fazem diferença para quem utiliza o sistema no dia a dia." },
+    { "speaker": "mascote", "text": "A reunião foi concluída. Agora vamos revisar as respostas obtidas e comparar suas escolhas com as elicitações completas." }
+  ],
+  "quizTexts": {
+    "intro": "Agora você encontrará novas situações relacionadas aos dados de sistemas de IA. Serão sete questões. Leia cada situação, escolha a alternativa que considera mais adequada e confirme sua resposta. Se precisar, eu ajudarei aos poucos. Quanto menos ajuda for necessária, maior será sua pontuação.",
+    "introNote": "As questões podem aparecer em ordens diferentes a cada missão. Use o que você percebeu na reunião para analisar cada situação.",
+    "supportIdle": "Se você errar, eu mostro uma pista aqui.",
+    "afterError1": "Observe uma pista importante antes de tentar novamente.",
+    "afterError2": "Vamos relacionar a situação ao que aconteceu na reunião.",
+    "afterError3": "Vamos revisar esse conceito.",
+    "finalLine": "Missão concluída. Veja como suas decisões na conversa e no quiz contribuíram para o resultado. Você pode revisar cada questão antes de finalizar."
+  }
+}

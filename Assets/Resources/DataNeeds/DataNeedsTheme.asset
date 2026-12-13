@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76dacf2ec689e3d4bbc119459b01cf34, type: 3}
+  m_Name: DataNeedsTheme
+  m_EditorClassIdentifier: 
+  regularFont: {fileID: 11400000, guid: a73ee0bdc5dae82b8a0b398b71cc1fdf, type: 2}
+  boldFont: {fileID: 11400000, guid: 510cee3c2098f73e5a9a69b16a58beba, type: 2}
+  mascot: {fileID: 21300000, guid: bb97023ec89ad164b95105a5110c7ec6, type: 3}
+  avatarCliente: {fileID: 21300000, guid: a08f1ecce22eca1c19eed1b5f1f887e1, type: 3}
+  avatarMarina: {fileID: 21300000, guid: 67024610764b81086bdfe1ae29d8fb42, type: 3}
+  logo: {fileID: 21300000, guid: f675213c1f75f9e4b8feda6a77af2cac, type: 3}
+  missionImage: {fileID: 21300000, guid: 2854950199123d7139910ed008265292, type: 3}
+  trophy: {fileID: 21300000, guid: 014c276bb9c333043ab07dad60741aab, type: 3}

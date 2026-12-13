@@ -1,0 +1,17 @@
+{
+  "configVersion": "1",
+  "moduleFile": "data_needs",
+  "questionBankFile": "data_needs_bank_v1",
+  "bankVersion": "1",
+  "questionsPerSession": 7,
+  "optionsPerQuestion": 4,
+  "maxQuestionsPerDataNeed": 2,
+  "attemptPoints": [ 80, 65, 50, 35 ],
+  "maxErrors": 3,
+  "conversationWeight": 400,
+  "quizWeight": 600,
+  "showRankingToParticipant": false,
+  "randomizeQuestions": true,
+  "randomizeOptions": true,
+  "randomizeMomentOptions": true
+}

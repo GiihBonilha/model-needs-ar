@@ -32,6 +32,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RevisaoScene.unity
     guid: 6cdad0d63c148ccf3ac380907608eba7
+  - enabled: 1
+    path: Assets/Scenes/DataNeedsIntroScene.unity
+    guid: 0c4de28c8f5f0924996198ca0d0e9cd0
+  - enabled: 1
+    path: Assets/Scenes/DataNeedsQuizScene.unity
+    guid: 4e0bcc2585ab8284eba18acb920c467d
+  - enabled: 1
+    path: Assets/Scenes/ARScene_DataNeeds.unity
+    guid: 8bbb975b660eff68d909175449548d04
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 9d8cb4dd6fd909fa99339b6faa502992, type: 2}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: ade32b7a01840ac878a25e8737f5f91c, type: 2}

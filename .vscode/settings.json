@@ -51,5 +51,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "ModelNeedsAR.sln"
+    "dotnet.defaultSolution": "model-needs-ar.sln"
 }
